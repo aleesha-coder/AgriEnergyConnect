@@ -1,0 +1,59 @@
+@model AgriEnergyConnect.Models.FarmerProfileViewModel
+
+@{
+    ViewData["Title"] = "Create Farmer Profile";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h2 class="text-center">Complete Your Farmer Profile</h2>
+            </div>
+            <div class="card-body">
+                <form asp-action="CreateProfile" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <div class="form-group mb-3">
+                        <label asp-for="FarmName" class="form-label"></label>
+                        <input asp-for="FarmName" class="form-control" />
+                        <span asp-validation-for="FarmName" class="text-danger"></span>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label asp-for="FarmLocation" class="form-label"></label>
+                        <input asp-for="FarmLocation" class="form-control" />
+                        <span asp-validation-for="FarmLocation" class="text-danger"></span>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label asp-for="FarmSize" class="form-label"></label>
+                                <input asp-for="FarmSize" class="form-control" />
+                                <span asp-validation-for="FarmSize" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label asp-for="PrimaryCrop" class="form-label"></label>
+                                <input asp-for="PrimaryCrop" class="form-control" />
+                                <span asp-validation-for="PrimaryCrop" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label asp-for="YearsFarming" class="form-label"></label>
+                        <input asp-for="YearsFarming" class="form-control" />
+                        <span asp-validation-for="YearsFarming" class="text-danger"></span>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label asp-for="Bio" class="form-label"></label>
+                        <textarea asp-for="Bio" class="form-control" rows="4"></textarea>
+                        <span asp-validation-for="Bio" class="text-danger"></span>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success">Save Profile</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,162 @@
+﻿@model AgriEnergyConnect.Models.HomeViewModel
+
+@{
+    ViewData["Title"] = "Agri-Energy Connect";
+}
+
+<div class="hero-section text-center py-5 bg-light mb-5">
+    <div class="container">
+        <h1 class="display-4 fw-bold">Agri-Energy Connect</h1>
+        <p class="lead">Bridging agriculture and renewable energy for a sustainable future</p>
+        <div class="mt-4">
+            <a asp-controller="Account" asp-action="Register" class="btn btn-success btn-lg me-2">Join Now</a>
+            <a asp-controller="Forum" asp-action="Index" class="btn btn-outline-primary btn-lg">Visit Forum</a>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row mb-5">
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="bi bi-lightbulb text-warning display-4 mb-3"></i>
+                    <h3>Resource Center</h3>
+                    <p>Discover sustainable farming practices and green energy solutions</p>
+                    <a href="#" class="btn btn-outline-primary">Explore Resources</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="bi bi-shop text-success display-4 mb-3"></i>
+                    <h3>Green Marketplace</h3>
+                    <p>Find and compare renewable energy products for your farm</p>
+                    <a href="#" class="btn btn-outline-primary">Browse Products</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="bi bi-people text-info display-4 mb-3"></i>
+                    <h3>Community Forum</h3>
+                    <p>Connect with other farmers and energy experts</p>
+                    <a asp-controller="Forum" asp-action="Index" class="btn btn-outline-primary">Join Discussion</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-md-8">
+            <div class="card mb-4">
+                <div class="card-header bg-success text-white">
+                    <h3>Featured Products</h3>
+                </div>
+                <div class="card-body">
+                    @if (Model.FeaturedProducts.Any())
+                    {
+                        <div class="row">
+                            @foreach (var product in Model.FeaturedProducts)
+                            {
+                                <div class="col-md-6 mb-3">
+                                    <div class="card h-100">
+                                        <div class="card-body">
+                                            <h5 class="card-title">@product.Name</h5>
+                                            <h6 class="card-subtitle mb-2 text-muted">@product.Category.Name</h6>
+                                            <p class="card-text">@(product.Description?.Length > 100 ? product.Description.Substring(0, 100) + "..." : product.Description)</p>
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <span class="badge bg-success">@product.Price?.ToString("C")</span>
+                                                <small class="text-muted">@product.Farmer.FarmName</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-info">
+                            No featured products available at the moment.
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h3>Latest Resources</h3>
+                </div>
+                <div class="card-body">
+                    @if (Model.LatestResources.Any())
+                    {
+                        <div class="list-group">
+                            @foreach (var resource in Model.LatestResources)
+                            {
+                                <a href="#" class="list-group-item list-group-item-action">
+                                    <div class="d-flex w-100 justify-content-between">
+                                        <h6 class="mb-1">@resource.Title</h6>
+                                        <small class="text-muted">@resource.ResourceType</small>
+                                    </div>
+                                    <small>@resource.DurationMinutes min • @(resource.IsFree ? "Free" : "Premium")</small>
+                                </a>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-info">
+                            No resources available at the moment.
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-5">
+        <div class="card-header bg-warning text-dark">
+            <h3>Funding Opportunities</h3>
+        </div>
+        <div class="card-body">
+            @if (Model.ActiveFunding.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Opportunity</th>
+                                <th>Organization</th>
+                                <th>Amount</th>
+                                <th>Deadline</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var funding in Model.ActiveFunding)
+                            {
+                                <tr>
+                                    <td>
+                                        <a href="@funding.ApplicationUrl" target="_blank">@funding.Title</a>
+                                    </td>
+                                    <td>@funding.Organization</td>
+                                    <td>@funding.Amount?.ToString("C")</td>
+                                    <td>@(funding.Deadline?.ToString("d") ?? "Ongoing")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-info">
+                    No current funding opportunities available.
+                </div>
+            }
+        </div>
+    </div>
+</div>

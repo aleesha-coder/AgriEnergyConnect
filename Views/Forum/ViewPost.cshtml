@@ -1,0 +1,76 @@
+@model AgriEnergyConnect.Models.ForumPost
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="container mt-4">
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            <h2>@Model.Title</h2>
+            <small class="text-white-50">
+                Posted by @Model.User.Email in @Model.Category on @Model.PostDate.ToString("g")
+            </small>
+        </div>
+        <div class="card-body">
+            <p class="card-text">@Model.Content</p>
+        </div>
+    </div>
+    
+    <h3 class="mb-3">Replies (@Model.Replies.Count)</h3>
+    
+    @if (Model.Replies.Any())
+    {
+        <div class="list-group mb-4">
+            @foreach (var reply in Model.Replies.OrderBy(r => r.ReplyDate))
+            {
+                <div class="list-group-item @(reply.IsSolution ? "border border-success border-2" : "")">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h5 class="mb-1">@reply.User.Email</h5>
+                        <small class="text-muted">@reply.ReplyDate.ToString("g")</small>
+                    </div>
+                    <p class="mb-1">@reply.Content</p>
+                    @if (User.Identity.Name == Model.User.Email && !reply.IsSolution)
+                    {
+                        <form asp-action="MarkAsSolution" method="post" class="mt-2">
+                            <input type="hidden" name="replyId" value="@reply.Id" />
+                            <input type="hidden" name="postId" value="@Model.Id" />
+                            <button type="submit" class="btn btn-sm btn-outline-success">
+                                <i class="bi bi-check-circle"></i> Mark as Solution
+                            </button>
+                        </form>
+                    }
+                    @if (reply.IsSolution)
+                    {
+                        <span class="badge bg-success mt-2">
+                            <i class="bi bi-check-circle"></i> Accepted Solution
+                        </span>
+                    }
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            No replies yet. Be the first to reply!
+        </div>
+    }
+    
+    <div class="card">
+        <div class="card-header bg-success text-white">
+            Post a Reply
+        </div>
+        <div class="card-body">
+            <form asp-action="AddReply" method="post">
+                <input type="hidden" name="postId" value="@Model.Id" />
+                <div class="form-group mb-3">
+                    <textarea name="content" class="form-control" rows="4" placeholder="Your reply..."></textarea>
+                </div>
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-success">Post Reply</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

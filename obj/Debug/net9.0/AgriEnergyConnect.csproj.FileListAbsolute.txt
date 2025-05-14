@@ -1,0 +1,8 @@
+C:\Users\Aleesha Praemchand\AgriEnergyConnect\obj\Debug\net9.0\AgriEnergyConnect.csproj.AssemblyReference.cache
+C:\Users\Aleesha Praemchand\AgriEnergyConnect\obj\Debug\net9.0\AgriEnergyConnect.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Aleesha Praemchand\AgriEnergyConnect\obj\Debug\net9.0\AgriEnergyConnect.AssemblyInfoInputs.cache
+C:\Users\Aleesha Praemchand\AgriEnergyConnect\obj\Debug\net9.0\AgriEnergyConnect.AssemblyInfo.cs
+C:\Users\Aleesha Praemchand\AgriEnergyConnect\obj\Debug\net9.0\AgriEnergyConnect.csproj.CoreCompileInputs.cache
+C:\Users\Aleesha Praemchand\AgriEnergyConnect\obj\Debug\net9.0\AgriEnergyConnect.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\Aleesha Praemchand\AgriEnergyConnect\obj\Debug\net9.0\AgriEnergyConnect.RazorAssemblyInfo.cache
+C:\Users\Aleesha Praemchand\AgriEnergyConnect\obj\Debug\net9.0\AgriEnergyConnect.RazorAssemblyInfo.cs
