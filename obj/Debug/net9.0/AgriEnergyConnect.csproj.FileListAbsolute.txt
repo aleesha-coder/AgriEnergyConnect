@@ -6,3 +6,4 @@ C:\Users\Aleesha Praemchand\AgriEnergyConnect\obj\Debug\net9.0\AgriEnergyConnect
 C:\Users\Aleesha Praemchand\AgriEnergyConnect\obj\Debug\net9.0\AgriEnergyConnect.MvcApplicationPartsAssemblyInfo.cache
 C:\Users\Aleesha Praemchand\AgriEnergyConnect\obj\Debug\net9.0\AgriEnergyConnect.RazorAssemblyInfo.cache
 C:\Users\Aleesha Praemchand\AgriEnergyConnect\obj\Debug\net9.0\AgriEnergyConnect.RazorAssemblyInfo.cs
+C:\Users\Aleesha Praemchand\AgriEnergyConnect\obj\Debug\net9.0\AgriEnergyConnect.sourcelink.json
